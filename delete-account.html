@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delete Account & Data | SafePulse</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --brand-gradient: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+            --danger-gradient: linear-gradient(135deg, #EF4444 0%, #B91C1C 100%);
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: #F8FAFC;
+            color: #334155;
+            line-height: 1.6;
+        }
+
+        .delete-container {
+            max-width: 900px;
+            margin: 4rem auto;
+            padding: 0 2rem;
+        }
+
+        .hero-section {
+            background: var(--danger-gradient);
+            padding: 5rem 3rem;
+            border-radius: 40px;
+            color: white;
+            text-align: center;
+            margin-bottom: -4rem;
+            position: relative;
+            z-index: 1;
+            box-shadow: 0 25px 50px -12px rgba(239, 68, 68, 0.25);
+        }
+
+        .hero-section h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            letter-spacing: -2px;
+            margin-bottom: 1rem;
+            color: white;
+        }
+
+        .hero-section p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .content-card {
+            background: white;
+            padding: 6rem 4rem 4rem;
+            border-radius: 40px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05);
+            border: 1px solid #E2E8F0;
+        }
+
+        .warning-box {
+            background: #FEF2F2;
+            border: 1px solid #FEE2E2;
+            padding: 2rem;
+            border-radius: 24px;
+            margin-bottom: 3.5rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 1.5rem;
+        }
+
+        .warning-box i {
+            font-size: 2rem;
+            color: #EF4444;
+        }
+
+        .warning-box h3 {
+            color: #991B1B;
+            margin-bottom: 0.5rem;
+            font-weight: 800;
+        }
+
+        .warning-box p {
+            color: #B91C1C;
+            margin: 0;
+            font-size: 1rem;
+            opacity: 0.8;
+        }
+
+        .policy-section {
+            margin-bottom: 3.5rem;
+        }
+
+        .policy-section h2 {
+            font-size: 1.8rem;
+            color: var(--brand-navy);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-weight: 700;
+        }
+
+        .policy-section h2 i {
+            color: #EF4444;
+            background: #FEF2F2;
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            font-size: 1.2rem;
+        }
+
+        .step-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .step-item {
+            background: #F8FAFC;
+            padding: 1.5rem;
+            border-radius: 20px;
+            margin-bottom: 1rem;
+            border: 1px solid #F1F5F9;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .step-number {
+            width: 32px;
+            height: 32px;
+            background: var(--brand-navy);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 0.9rem;
+            flex-shrink: 0;
+        }
+
+        .request-form {
+            background: #F8FAFC;
+            padding: 3rem;
+            border-radius: 32px;
+            text-align: center;
+        }
+
+        .btn-delete {
+            background: #EF4444;
+            color: white;
+            padding: 1rem 3rem;
+            border-radius: 100px;
+            text-decoration: none;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 1.1rem;
+            box-shadow: 0 10px 20px -5px rgba(239, 68, 68, 0.3);
+        }
+
+        .btn-delete:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 30px -10px rgba(239, 68, 68, 0.4);
+        }
+
+        .footer-info {
+            text-align: center;
+            margin-top: 4rem;
+            color: #94A3B8;
+            font-size: 0.9rem;
+        }
+
+        .back-nav { margin-bottom: 2rem; }
+        .btn-glow {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 100px;
+            color: var(--brand-navy);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.9rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        @media (max-width: 768px) {
+            .hero-section h1 { font-size: 2.5rem; }
+            .content-card { padding: 5rem 2rem 2rem; }
+            .delete-container { margin: 2rem auto; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="delete-container">
+        <div class="back-nav">
+            <a href="index.html" class="btn-glow">
+                <i class="fas fa-arrow-left"></i> Return to Site
+            </a>
+        </div>
+
+        <section class="hero-section">
+            <div class="animate-fade">
+                <h1>Delete Your Account</h1>
+                <p>We respect your right to be forgotten. Follow the steps below to permanently delete your account and all associated health records.</p>
+            </div>
+        </section>
+
+        <div class="content-card animate-fade">
+            <div class="warning-box">
+                <i class="fas fa-exclamation-triangle"></i>
+                <div>
+                    <h3>Permanent Action Warning</h3>
+                    <p>Deleting your account is irreversible. All diagnostic history, uploaded reports, trend data, and profile settings will be permanently purged from our clinical systems within 30 days.</p>
+                </div>
+            </div>
+
+            <div class="policy-section">
+                <h2><i class="fas fa-mobile-alt"></i> Delete via App</h2>
+                <div class="step-list">
+                    <div class="step-item">
+                        <div class="step-number">1</div>
+                        <p>Open the SafePulse app and navigate to <strong>Settings</strong>.</p>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-number">2</div>
+                        <p>Select <strong>Profile & Accounts</strong> from the menu.</p>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-number">3</div>
+                        <p>Tap on <strong>Delete My Account</strong> at the bottom of the screen.</p>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-number">4</div>
+                        <p>Confirm the deletion with your <strong>Password/OTP</strong>.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="policy-section">
+                <h2><i class="fas fa-paper-plane"></i> Manual Deletion Request</h2>
+                <p>If you no longer have access to the app, you can request a manual deletion of your data through our administrative portal.</p>
+                
+                <div class="request-form">
+                    <p style="margin-bottom: 2rem; color: #64748B;">Please allow up to 48 hours for our security team to verify and process your request.</p>
+                    <a href="mailto:support@safepulse.health?subject=Account Deletion Request" class="btn-delete">
+                        <i class="fas fa-trash-alt"></i> Request Data Purge
+                    </a>
+                </div>
+            </div>
+
+            <div class="policy-section">
+                <h2><i class="fas fa-info-circle"></i> What data is deleted?</h2>
+                <ul>
+                    <li>Personal identity information (Name, Email, Phone).</li>
+                    <li>All diagnostic symptoms and AI risk assessments.</li>
+                    <li>Cached OCR images and processed health reports.</li>
+                    <li>Synchronized health trends and history trackers.</li>
+                </ul>
+            </div>
+
+            <div class="footer-info">
+                Last updated: March 31, 2026<br>
+                SafePulse Health Compliance Team
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
